@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dokumentasi · Superlightbase</title>
+    <meta
+      name="description"
+      content="Jalankan REST API, autentikasi, Realtime, dan penyimpanan berkas di server sendiri. Satu program Go terhubung ke PostgreSQL dan menyajikan Studio."
+    />
+    <meta property="og:title" content="Dokumentasi · Superlightbase" />
+    <meta
+      property="og:image"
+      content="https://superlightbase.github.io/assets/social.png"
+    />
+    <link rel="canonical" href="https://superlightbase.github.io/id/docs/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://superlightbase.github.io/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://superlightbase.github.io/id/docs/"
+    />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ke konten</a>
+    <header class="mast">
+      <div class="wrap head">
+        <a class="logo" href="/id/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div id="navigation" class="navrow">
+          <nav>
+            <a href="/id/#features">Fitur</a><a href="/id/#studio">Studio</a
+            ><a href="/id/docs/">Dokumentasi</a
+            ><a
+              href="https://github.com/superlightbase/superlightbase/blob/main/CHANGELOG.md"
+              >Riwayat versi</a
+            >
+          </nav>
+          <div class="actions">
+            <div class="langs">
+              <a href="/docs/" hreflang="en">EN</a><span>/</span
+              ><a href="/id/docs/" hreflang="id" aria-current="true">ID</a>
+            </div>
+            <a
+              class="btn secondary"
+              href="https://github.com/superlightbase/superlightbase"
+              >GitHub
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap docgrid" id="main">
+      <aside>
+        <input type="search" aria-label="Cari topik" placeholder="Cari topik" />
+        <div>
+          <a href="#install">Instalasi lokal</a
+          ><a href="#api">REST API dan catatan pribadi</a
+          ><a href="#auth">Autentikasi dan SDK</a
+          ><a href="#realtime">Realtime</a><a href="#storage">Storage</a
+          ><a href="#studio">Studio</a><a href="#agents">AI Agent Skill & MCP</a
+          ><a href="#deploy">Docker Compose</a>
+        </div>
+        <p id="empty" hidden>Topik tidak ditemukan</p>
+      </aside>
+      <article class="doc">
+        <div class="eyebrow">Core 0.9.9 RC</div>
+        <h1>Dokumentasi</h1>
+        <p>
+          Jalankan Core secara lokal, buat tabel catatan pribadi, lalu baca
+          baris pertama dengan SDK JavaScript.
+        </p>
+        <section id="install">
+          <h2>Instalasi lokal</h2>
+          <p>
+            Siapkan Go 1.27.5, Node.js 22.12+, npm, dan server PostgreSQL aktif
+            beserta alat baris perintahnya. Gunakan database khusus pengembangan
+            dan akun yang dapat membuat database, skema, dan role.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+git clone https://github.com/superlightbase/superlightbase.git
+cd superlightbase
+sh scripts/build-core.sh
+createdb -h 127.0.0.1 superlightbase_core
+./bin/slb init
+./bin/slb start</pre>
+          </div>
+          <p>
+            Core menerapkan migrasi saat pertama berjalan. Jika koneksi berbeda
+            dari 127.0.0.1:5432, atur <code>SLB_DATABASE_URL</code> sebelum
+            memulai dan gunakan koneksi yang sama untuk langkah SQL. Rahasiakan
+            <code>slb.json</code>. Buka terminal kedua di direktori utama proyek
+            dan periksa kondisi server.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+curl -fsS http://127.0.0.1:8090/health
+./bin/slb healthcheck --deep</pre>
+          </div>
+        </section>
+        <section id="api">
+          <h2>REST API dan catatan pribadi</h2>
+          <p>
+            Jalankan skrip ini satu kali dengan akun yang sama. Skrip pertama
+            menyiapkan role di seluruh klaster. Skrip kedua membuat tabel di
+            <code>slb_api</code> dan mengaktifkan Realtime serta keamanan
+            tingkat baris (RLS).
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+psql -X -h 127.0.0.1 -d superlightbase_core -f scripts/enable-api.sql
+psql -X -h 127.0.0.1 -d superlightbase_core -f examples/notes.sql</pre>
+          </div>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/examples/notes.sql"
+              >notes.sql</a
+            >
+            memeriksa <code>owner_id = slb.uid()</code> saat membaca dan
+            menulis. Untuk membaca catatan setelah login, isi
+            <code>SLB_ACCESS_TOKEN</code> dengan token akses pengguna di
+            lingkungan lokal.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+curl -fsS -H &quot;Authorization: Bearer $SLB_ACCESS_TOKEN&quot; \
+  &quot;http://127.0.0.1:8090/rest/v1/notes?limit=20&quot;</pre>
+          </div>
+        </section>
+        <section id="auth">
+          <h2>Autentikasi dan SDK</h2>
+          <p>
+            Bangun SDK dari direktori utama repositori. Salin arsip yang
+            dihasilkan ke proyek aplikasi Node.js dan instal di sana.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+(cd packages/sdk &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm pack)</pre>
+          </div>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">npm install ./superlightbase-sdk-0.8.3.tgz</pre>
+          </div>
+          <p>
+            Untuk akun uji baru, atur <code>SLB_EMAIL</code> dan
+            <code>SLB_PASSWORD</code> di lingkungan server tepercaya. Isi
+            <code>SLB_API_KEY</code> dari kolom <code>api_key</code> di
+            slb.json. Jangan sertakan kunci dalam kode browser atau log.
+            Jalankan contoh ini sebagai berkas .mjs.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+import { createClient } from &quot;@superlightbase/sdk&quot;
+
+const app = createClient(&quot;http://127.0.0.1:8090&quot;, process.env.SLB_API_KEY)
+const credentials = {
+  email: process.env.SLB_EMAIL,
+  password: process.env.SLB_PASSWORD
+}
+const session = await app.auth.signUp(credentials)
+const user = app.asUser(session.access_token)
+await user.from(&quot;notes&quot;).insert({ body: &quot;Hello PostgreSQL&quot; })
+console.log(await user.from(&quot;notes&quot;).select().limit(20))</pre>
+          </div>
+          <p>
+            Untuk akun terdaftar, ganti signUp dengan
+            <code>app.auth.login(credentials)</code>. Login dapat dilakukan
+            tanpa kunci aplikasi. Baca
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/packages/sdk/README.md"
+              >panduan SDK</a
+            >.
+          </p>
+        </section>
+        <section id="realtime">
+          <h2>Realtime</h2>
+          <p>
+            Tambahkan kode ini ke contoh sebelumnya. Masukkan catatan lain
+            dengan akun yang sama dari klien kedua. Panggil
+            <code>live.unsubscribe()</code> setelah selesai.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+const live = await user.realtime(&quot;notes&quot;)
+  .on(&quot;INSERT&quot;, event =&gt; console.log(event))
+  .subscribe()</pre>
+          </div>
+        </section>
+        <section id="storage">
+          <h2>Storage</h2>
+          <p>
+            Pilih disk lokal atau penyimpanan kompatibel S3. Buat bucket
+            <code>reports</code> di Studio dan berikan izin unggah untuk kunci
+            aplikasi. Gunakan klien server dari contoh SDK. Ukuran setiap
+            unggahan dari 1 byte sampai 8 MiB.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+const files = app.storage.from(&quot;reports&quot;)
+await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
+          </div>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/README.id.md#storage"
+              >Konfigurasi Storage</a
+            >
+          </p>
+        </section>
+        <section id="studio">
+          <h2>Studio</h2>
+          <p>
+            Buka <code>http://127.0.0.1:8090/</code> secara lokal. Buat token
+            admin sementara untuk tindakan administratif. Sebagian metadata
+            operasional terlihat sebelum login. Batasi Studio ke loopback dan
+            gunakan terowongan SSH untuk akses jarak jauh.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">./bin/slb admin-token</pre>
+          </div>
+        </section>
+        <section id="agents">
+          <h2>AI Agent Skill & MCP</h2>
+          <p>
+            Pasang skill proyek di asisten pemrograman Anda. Gunakan integrasi
+            MCP dengan akses baca untuk pemeriksaan. Jangan masukkan kredensial
+            dan data pribadi ke dalam prompt.
+          </p>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/skills/superlightbase/SKILL.md"
+              >Superlightbase Skill</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/skills/superlightbase/references/operations.md"
+              >MCP &amp; CLI</a
+            >
+          </p>
+        </section>
+        <section id="deploy">
+          <h2>Docker Compose</h2>
+          <p>
+            Di Linux ARM64 atau AMD64, klona dan bangun Core seperti di atas.
+            Dari direktori utama proyek, jalankan instalasi terpisah ini dengan
+            Docker Compose dan Python 3. Paket ini menyertakan PostgreSQL.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Salin</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+sh deploy/up.sh
+python3 deploy/verify.py 127.0.0.1 --expected-version 0.9.9
+curl --cacert deploy/ca.crt https://127.0.0.1:8443/health</pre>
+          </div>
+          <p>
+            Buka Studio secara lokal di port 18090. Pertahankan volume bernama,
+            nama proyek Compose, dan <code>deploy/secrets</code> saat
+            memperbarui versi.
+          </p>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/deploy/README.md"
+              >Panduan deployment</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/SECURITY.md"
+              >Keamanan</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/CONTRIBUTING.md"
+              >Kontribusi</a
+            >
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="logo" href="/id/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><a href="/id/docs/">Dokumentasi</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase.github.io/blob/main/brand.md"
+          >Aset merek</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase/blob/main/LICENSE"
+          >Apache 2.0</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

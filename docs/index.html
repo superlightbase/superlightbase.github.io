@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Documentation · Superlightbase</title>
+    <meta
+      name="description"
+      content="Run REST APIs, authentication, Realtime and file storage on your own server. One Go binary connects to PostgreSQL and serves Studio."
+    />
+    <meta property="og:title" content="Documentation · Superlightbase" />
+    <meta
+      property="og:image"
+      content="https://superlightbase.github.io/assets/social.png"
+    />
+    <link rel="canonical" href="https://superlightbase.github.io/docs/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://superlightbase.github.io/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://superlightbase.github.io/id/docs/"
+    />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap head">
+        <a class="logo" href="/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div id="navigation" class="navrow">
+          <nav>
+            <a href="/#features">Features</a><a href="/#studio">Studio</a
+            ><a href="/docs/">Documentation</a
+            ><a
+              href="https://github.com/superlightbase/superlightbase/blob/main/CHANGELOG.md"
+              >Changelog</a
+            >
+          </nav>
+          <div class="actions">
+            <div class="langs">
+              <a href="/docs/" hreflang="en" aria-current="true">EN</a
+              ><span>/</span><a href="/id/docs/" hreflang="id">ID</a>
+            </div>
+            <a
+              class="btn secondary"
+              href="https://github.com/superlightbase/superlightbase"
+              >GitHub
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap docgrid" id="main">
+      <aside>
+        <input
+          type="search"
+          aria-label="Find a topic"
+          placeholder="Find a topic"
+        />
+        <div>
+          <a href="#install">Local setup</a
+          ><a href="#api">REST API and private notes</a
+          ><a href="#auth">Authentication and SDK</a
+          ><a href="#realtime">Realtime</a><a href="#storage">Storage</a
+          ><a href="#studio">Studio</a><a href="#agents">AI Agent Skill & MCP</a
+          ><a href="#deploy">Docker Compose</a>
+        </div>
+        <p id="empty" hidden>No matching topics</p>
+      </aside>
+      <article class="doc">
+        <div class="eyebrow">Core 0.9.9 RC</div>
+        <h1>Documentation</h1>
+        <p>
+          Start Core locally, create a private notes table and read your first
+          row with the JavaScript SDK.
+        </p>
+        <section id="install">
+          <h2>Local setup</h2>
+          <p>
+            Use Go 1.27.5, Node.js 22.12+, npm and a running PostgreSQL server
+            with command-line tools. Use a dedicated development database and an
+            account allowed to create databases, schemas and roles.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+git clone https://github.com/superlightbase/superlightbase.git
+cd superlightbase
+sh scripts/build-core.sh
+createdb -h 127.0.0.1 superlightbase_core
+./bin/slb init
+./bin/slb start</pre>
+          </div>
+          <p>
+            Core applies migrations on first start. If your connection differs
+            from 127.0.0.1:5432, set <code>SLB_DATABASE_URL</code> before
+            starting and use the same connection for the SQL steps. Keep
+            <code>slb.json</code> private. In another terminal in the repository
+            root, check server health.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+curl -fsS http://127.0.0.1:8090/health
+./bin/slb healthcheck --deep</pre>
+          </div>
+        </section>
+        <section id="api">
+          <h2>REST API and private notes</h2>
+          <p>
+            Run these scripts once with the same account. The first provisions
+            cluster-wide roles. The second creates a table in
+            <code>slb_api</code> and enables Realtime and row-level security
+            (RLS).
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+psql -X -h 127.0.0.1 -d superlightbase_core -f scripts/enable-api.sql
+psql -X -h 127.0.0.1 -d superlightbase_core -f examples/notes.sql</pre>
+          </div>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/examples/notes.sql"
+              >notes.sql</a
+            >
+            checks <code>owner_id = slb.uid()</code> on reads and writes. To
+            read notes after signing in, set <code>SLB_ACCESS_TOKEN</code> to
+            the user access token in your local environment.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+curl -fsS -H &quot;Authorization: Bearer $SLB_ACCESS_TOKEN&quot; \
+  &quot;http://127.0.0.1:8090/rest/v1/notes?limit=20&quot;</pre>
+          </div>
+        </section>
+        <section id="auth">
+          <h2>Authentication and SDK</h2>
+          <p>
+            Build the SDK from the repository root. Copy the resulting archive
+            into your Node.js application and install it there.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+(cd packages/sdk &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm pack)</pre>
+          </div>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">npm install ./superlightbase-sdk-0.8.3.tgz</pre>
+          </div>
+          <p>
+            For a new test account, set <code>SLB_EMAIL</code> and
+            <code>SLB_PASSWORD</code> in a trusted server environment. Set
+            <code>SLB_API_KEY</code> from the <code>api_key</code> field in
+            slb.json. Keep the key out of browser code and logs. Run this as an
+            .mjs file.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+import { createClient } from &quot;@superlightbase/sdk&quot;
+
+const app = createClient(&quot;http://127.0.0.1:8090&quot;, process.env.SLB_API_KEY)
+const credentials = {
+  email: process.env.SLB_EMAIL,
+  password: process.env.SLB_PASSWORD
+}
+const session = await app.auth.signUp(credentials)
+const user = app.asUser(session.access_token)
+await user.from(&quot;notes&quot;).insert({ body: &quot;Hello PostgreSQL&quot; })
+console.log(await user.from(&quot;notes&quot;).select().limit(20))</pre>
+          </div>
+          <p>
+            For an existing account, use
+            <code>app.auth.login(credentials)</code> instead of signUp. Login
+            works without an application key. See the
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/packages/sdk/README.md"
+              >SDK guide (Indonesian)</a
+            >.
+          </p>
+        </section>
+        <section id="realtime">
+          <h2>Realtime</h2>
+          <p>
+            Append this to the previous example. Insert another note as the same
+            user from a second client. Call <code>live.unsubscribe()</code> when
+            finished.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+const live = await user.realtime(&quot;notes&quot;)
+  .on(&quot;INSERT&quot;, event =&gt; console.log(event))
+  .subscribe()</pre>
+          </div>
+        </section>
+        <section id="storage">
+          <h2>Storage</h2>
+          <p>
+            Choose local disk or S3-compatible storage. Create a bucket named
+            <code>reports</code> in Studio and grant upload access to your
+            application key. Use the server client from the SDK example. Each
+            upload accepts 1 byte to 8 MiB.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Node.js<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+const files = app.storage.from(&quot;reports&quot;)
+await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
+          </div>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/README.id.md#storage"
+              >Storage configuration (Indonesian)</a
+            >
+          </p>
+        </section>
+        <section id="studio">
+          <h2>Studio</h2>
+          <p>
+            Open <code>http://127.0.0.1:8090/</code> locally. Generate a
+            temporary admin token for privileged actions. Some operational
+            metadata is visible before login. Keep Studio on loopback and use an
+            SSH tunnel for remote administration.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">./bin/slb admin-token</pre>
+          </div>
+        </section>
+        <section id="agents">
+          <h2>AI Agent Skill & MCP</h2>
+          <p>
+            Install the project skill in your coding assistant. Use the
+            read-only MCP integration for inspection. Keep credentials and
+            private rows out of prompts.
+          </p>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/skills/superlightbase/SKILL.md"
+              >Superlightbase Skill</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/skills/superlightbase/references/operations.md"
+              >MCP &amp; CLI</a
+            >
+          </p>
+        </section>
+        <section id="deploy">
+          <h2>Docker Compose</h2>
+          <p>
+            On Linux ARM64 or AMD64, clone and build Core as above. From the
+            repository root, run this separate deployment with Docker Compose
+            and Python 3. It includes PostgreSQL.
+          </p>
+          <div class="term">
+            <div class="tools">
+              Shell<button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0">
+sh deploy/up.sh
+python3 deploy/verify.py 127.0.0.1 --expected-version 0.9.9
+curl --cacert deploy/ca.crt https://127.0.0.1:8443/health</pre>
+          </div>
+          <p>
+            Open Studio locally on port 18090. Preserve the named volumes,
+            Compose project name and <code>deploy/secrets</code> when upgrading.
+          </p>
+          <p>
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/deploy/README.md"
+              >Deployment guide (Indonesian)</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/SECURITY.md"
+              >Security</a
+            >
+            ·
+            <a
+              href="https://github.com/superlightbase/superlightbase/blob/main/CONTRIBUTING.md"
+              >Contribute</a
+            >
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="logo" href="/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><a href="/docs/">Documentation</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase.github.io/blob/main/brand.md"
+          >Brand kit</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase/blob/main/LICENSE"
+          >Apache 2.0</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

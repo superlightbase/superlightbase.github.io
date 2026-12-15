@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Superlightbase · Self-hosted PostgreSQL backend</title>
+    <meta
+      name="description"
+      content="Run REST APIs, authentication, Realtime and file storage on your own server. One Go binary connects to PostgreSQL and serves Studio."
+    />
+    <meta
+      property="og:title"
+      content="Superlightbase · Self-hosted PostgreSQL backend"
+    />
+    <meta
+      property="og:image"
+      content="https://superlightbase.github.io/assets/social.png"
+    />
+    <link rel="canonical" href="https://superlightbase.github.io/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://superlightbase.github.io/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://superlightbase.github.io/id/"
+    />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap head">
+        <a class="logo" href="/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div id="navigation" class="navrow">
+          <nav>
+            <a href="/#features">Features</a><a href="/#studio">Studio</a
+            ><a href="/docs/">Documentation</a
+            ><a
+              href="https://github.com/superlightbase/superlightbase/blob/main/CHANGELOG.md"
+              >Changelog</a
+            >
+          </nav>
+          <div class="actions">
+            <div class="langs">
+              <a href="/" hreflang="en" aria-current="true">EN</a><span>/</span
+              ><a href="/id/" hreflang="id">ID</a>
+            </div>
+            <a
+              class="btn secondary"
+              href="https://github.com/superlightbase/superlightbase"
+              >GitHub
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap split">
+          <div class="intro">
+            <a
+              class="pill"
+              href="https://github.com/superlightbase/superlightbase/blob/main/CHANGELOG.md"
+              >v0.9.9 · Release candidate
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+            ></a>
+            <h1>Your backend,<br /><span>your hardware.</span></h1>
+            <p>
+              Run REST APIs, authentication, Realtime and file storage on your
+              own server. One Go binary connects to PostgreSQL and serves
+              Studio.
+            </p>
+            <div class="buttons">
+              <a class="btn" href="/docs/"
+                >Get started
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg></a
+              ><a class="btn secondary" href="#code"
+                ><svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 5l-6 7 6 7m8-14 6 7-6 7" />
+                </svg>
+                View code</a
+              >
+            </div>
+            <div class="fine">Apache 2.0<i>·</i>Linux ARM64 &amp; AMD64</div>
+          </div>
+          <figure class="diagram">
+            <img src="/assets/stack.svg" alt="" /><a
+              class="tag tl"
+              href="/docs/#api"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M8 5l-6 7 6 7m8-14 6 7-6 7" />
+              </svg>
+              REST API</a
+            ><a class="tag tr" href="/docs/#auth"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3m-4 5v2" />
+              </svg>
+              Auth</a
+            ><a class="tag bl" href="/docs/#storage"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5h7l2 3h9v12H3z" />
+              </svg>
+              Storage</a
+            ><a class="tag br" href="/docs/#realtime"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12h5l3-9 4 18 3-9h5" />
+              </svg>
+              Realtime</a
+            >
+          </figure>
+        </div>
+      </section>
+      <section id="features" class="wrap block">
+        <div class="eyebrow">Platform</div>
+        <h2>Build on PostgreSQL</h2>
+        <div class="features">
+          <a class="item" href="/docs/#api"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 5l-6 7 6 7m8-14 6 7-6 7" />
+            </svg>
+            <h3>
+              REST API
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>
+              Expose selected tables and run database functions through HTTP.
+            </p></a
+          ><a class="item" href="/docs/#auth"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3m-4 5v2" />
+            </svg>
+            <h3>
+              Auth
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>Manage sign-in, sessions and two-factor authentication.</p></a
+          ><a class="item" href="/docs/#storage"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 5h7l2 3h9v12H3z" />
+            </svg>
+            <h3>
+              Storage
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>Save files on disk or connect an S3-compatible bucket.</p></a
+          ><a class="item" href="/docs/#realtime"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 12h5l3-9 4 18 3-9h5" />
+            </svg>
+            <h3>
+              Realtime
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>Subscribe to row changes that each user is allowed to see.</p></a
+          ><a class="item" href="/docs/#agents"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18v14H3zM12 6V2M8 12v2m8-2v2" />
+            </svg>
+            <h3>
+              AI Agent Skill
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>
+              Give your coding assistant project guidance and read-only access
+              through MCP.
+            </p></a
+          ><a class="item" href="/docs/#studio"
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h18v18H3zM3 9h18M9 9v12" />
+            </svg>
+            <h3>
+              Studio
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </h3>
+            <p>Inspect schemas, users and service health in your browser.</p></a
+          >
+        </div>
+      </section>
+      <section class="block demo" id="code">
+        <div class="wrap two">
+          <div>
+            <div class="eyebrow">SDK &amp; REST</div>
+            <h2>Read private notes</h2>
+            <p class="lead">
+              Pass a user token to either client. PostgreSQL checks each row and
+              returns only the notes that belong to that user.
+            </p>
+            <a class="link" href="/docs/#api"
+              >Set up the notes table
+              <svg
+                aria-hidden="true"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+            ></a>
+          </div>
+          <div class="term">
+            <div class="tools">
+              <button data-panel="js" aria-pressed="true">JavaScript</button
+              ><button data-panel="rest" aria-pressed="false">REST</button
+              ><button class="copy">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
+                ><span aria-live="polite">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0" id="js">
+import { createClient } from &quot;@superlightbase/sdk&quot;
+
+const app = createClient(&quot;http://127.0.0.1:8090&quot;)
+const user = app.asUser(process.env.SLB_ACCESS_TOKEN)
+const notes = await user.from(&quot;notes&quot;).select().limit(20)
+console.log(notes)</pre>
+            <pre tabindex="0" id="rest" hidden>
+curl -fsS -H &quot;Authorization: Bearer $SLB_ACCESS_TOKEN&quot; \
+  &quot;http://127.0.0.1:8090/rest/v1/notes?limit=20&quot;</pre>
+          </div>
+        </div>
+      </section>
+      <section id="studio" class="wrap block two">
+        <div>
+          <div class="eyebrow">Superlightbase Studio</div>
+          <h2>See how your server is running</h2>
+          <p class="lead">
+            Check response times, inspect errors and review database activity
+            from the dashboard built into Core.
+          </p>
+          <a class="link" href="/docs/#studio"
+            >Open Studio locally
+            <svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+          ></a>
+        </div>
+        <a href="/assets/studio.png"
+          ><img
+            class="studio"
+            loading="lazy"
+            src="/assets/studio.png"
+            alt="Studio 0.9.8 metrics dashboard in Indonesian"
+        /></a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="logo" href="/"
+          ><img src="/assets/mark.svg" alt="" />Superlightbase</a
+        ><a href="/docs/">Documentation</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase.github.io/blob/main/brand.md"
+          >Brand kit</a
+        ><a
+          href="https://github.com/superlightbase/superlightbase/blob/main/LICENSE"
+          >Apache 2.0</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
