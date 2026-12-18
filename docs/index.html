@@ -421,8 +421,9 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
         <section id="deploy">
           <h2>Docker Compose</h2>
           <p>
-            For a fresh Core 1.0.0 install on Linux ARM64 or AMD64, use Docker Engine, BuildKit, Compose with --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar and sha256sum. Use an account with Docker access. Review <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">the installer</a>. The directory <code>~/superlightbase</code> must not exist yet.
+            For a fresh Core 1.0.0 install on Linux ARM64 or AMD64, use Docker Engine, Compose with --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar and sha256sum. Use an account with Docker access. Review <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">the installer</a>. The directory <code>~/superlightbase</code> must not exist yet.
           </p>
+          <p>Use the official GHCR image without signing in. Omit <code>--ghcr</code> to build locally with BuildKit.</p>
           <div class="term">
             <div class="tools">
               Shell<button class="copy">
@@ -440,7 +441,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
                 ><span aria-live="polite">Copy</span>
               </button>
             </div>
-            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I -'</pre></pre>
+            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I - --ghcr'</pre></pre>
           </div>
           <p>
             Open Studio locally on port 18090. Preserve the named volumes,

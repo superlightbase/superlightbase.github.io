@@ -418,8 +418,9 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
         <section id="deploy">
           <h2>Docker Compose</h2>
           <p>
-            Untuk instalasi baru Core 1.0.0 di Linux ARM64 atau AMD64, siapkan Docker Engine, BuildKit, Compose dengan dukungan --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar dan sha256sum. Gunakan akun dengan akses Docker. Tinjau <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">skrip instalasi</a>. Direktori <code>~/superlightbase</code> harus belum ada.
+            Untuk instalasi baru Core 1.0.0 di Linux ARM64 atau AMD64, siapkan Docker Engine, Compose dengan dukungan --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar dan sha256sum. Gunakan akun dengan akses Docker. Tinjau <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">skrip instalasi</a>. Direktori <code>~/superlightbase</code> harus belum ada.
           </p>
+          <p>Gunakan image resmi dari GHCR tanpa login. Hilangkan <code>--ghcr</code> untuk build lokal dengan BuildKit.</p>
           <div class="term">
             <div class="tools">
               Shell<button class="copy">
@@ -437,7 +438,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
                 ><span aria-live="polite">Salin</span>
               </button>
             </div>
-            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I -'</pre></pre>
+            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I - --ghcr'</pre></pre>
           </div>
           <p>
             Buka Studio secara lokal di port 18090. Pertahankan volume bernama,
