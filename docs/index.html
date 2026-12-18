@@ -421,9 +421,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
         <section id="deploy">
           <h2>Docker Compose</h2>
           <p>
-            On Linux ARM64 or AMD64, clone and build Core as above. From the
-            repository root, run this separate deployment with Docker Compose
-            and Python 3. It includes PostgreSQL.
+            For a fresh Core 1.0.0 install on Linux ARM64 or AMD64, use Docker Engine, BuildKit, Compose with --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar and sha256sum. Use an account with Docker access. Review <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">the installer</a>. The directory <code>~/superlightbase</code> must not exist yet.
           </p>
           <div class="term">
             <div class="tools">
@@ -442,10 +440,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
                 ><span aria-live="polite">Copy</span>
               </button>
             </div>
-            <pre tabindex="0">
-sh deploy/up.sh
-python3 deploy/verify.py 127.0.0.1 --expected-version 1.0.0
-curl --cacert deploy/ca.crt https://127.0.0.1:8443/health</pre>
+            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I -'</pre></pre>
           </div>
           <p>
             Open Studio locally on port 18090. Preserve the named volumes,

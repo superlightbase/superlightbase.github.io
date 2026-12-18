@@ -418,9 +418,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
         <section id="deploy">
           <h2>Docker Compose</h2>
           <p>
-            Di Linux ARM64 atau AMD64, klona dan bangun Core seperti di atas.
-            Dari direktori utama proyek, jalankan instalasi terpisah ini dengan
-            Docker Compose dan Python 3. Paket ini menyertakan PostgreSQL.
+            Untuk instalasi baru Core 1.0.0 di Linux ARM64 atau AMD64, siapkan Docker Engine, BuildKit, Compose dengan dukungan --wait-timeout, Bash, Python 3.9+, curl, OpenSSL, tar dan sha256sum. Gunakan akun dengan akses Docker. Tinjau <a href="https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py">skrip instalasi</a>. Direktori <code>~/superlightbase</code> harus belum ada.
           </p>
           <div class="term">
             <div class="tools">
@@ -439,10 +437,7 @@ await files.upload(&quot;sample.txt&quot;, new Blob([&quot;Hello&quot;]))</pre>
                 ><span aria-live="polite">Salin</span>
               </button>
             </div>
-            <pre tabindex="0">
-sh deploy/up.sh
-python3 deploy/verify.py 127.0.0.1 --expected-version 1.0.0
-curl --cacert deploy/ca.crt https://127.0.0.1:8443/health</pre>
+            <pre tabindex="0">bash -o pipefail -c 'curl -qfsSL https://raw.githubusercontent.com/superlightbase/superlightbase/main/scripts/install.py | python3 -I -'</pre></pre>
           </div>
           <p>
             Buka Studio secara lokal di port 18090. Pertahankan volume bernama,
