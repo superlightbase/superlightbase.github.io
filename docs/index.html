@@ -235,8 +235,9 @@ curl -fsS -H &quot;Authorization: Bearer $SLB_ACCESS_TOKEN&quot; \
         <section id="auth">
           <h2>Authentication and SDK</h2>
           <p>
-            Build the SDK from the repository root. Copy the resulting archive
-            into your Node.js application and install it there.
+            From your Node.js application directory, install
+            <a href="https://www.npmjs.com/package/@superlightbase/sdk">@superlightbase/sdk</a>
+            from npm.
           </p>
           <div class="term">
             <div class="tools">
@@ -255,27 +256,7 @@ curl -fsS -H &quot;Authorization: Bearer $SLB_ACCESS_TOKEN&quot; \
                 ><span aria-live="polite">Copy</span>
               </button>
             </div>
-            <pre tabindex="0">
-(cd packages/sdk &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm pack)</pre>
-          </div>
-          <div class="term">
-            <div class="tools">
-              Shell<button class="copy">
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M8 8h12v13H8zM4 16V4h12" /></svg
-                ><span aria-live="polite">Copy</span>
-              </button>
-            </div>
-            <pre tabindex="0">npm install ./superlightbase-sdk-0.8.3.tgz</pre>
+            <pre tabindex="0">npm install @superlightbase/sdk</pre>
           </div>
           <p>
             For a new test account, set <code>SLB_EMAIL</code> and
